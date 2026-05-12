@@ -597,7 +597,7 @@ tbody td{padding:14px 16px;font-size:13px;color:var(--text-body)}
         </div>
         <div class="form-group"><label>Message / Informations complémentaires</label><textarea id="reqMessage" placeholder="Décrivez votre projet, vos critères, vos contraintes..."></textarea></div>
         <div style="display:flex;gap:16px;flex-wrap:wrap">
-          <button class="btn btn-gold" onclick="submitRequest()" style="flex:1">📩 Envoyer ma demande</button>
+          <button class="btn btn-gold" id="reqSubmitBtn" onclick="submitRequest()" style="flex:1">📩 Envoyer ma demande</button>
           <a id="waRequestBtn" href="#" target="_blank" class="btn btn-wa" style="flex:1;justify-content:center">💬 Envoyer par WhatsApp</a>
         </div>
       </div>
@@ -895,10 +895,10 @@ tbody td{padding:14px 16px;font-size:13px;color:var(--text-body)}
         <!-- FINANCE -->
         <div class="dash-section" id="dg-finance">
           <div class="stats-grid">
-            <div class="stat-card"><div class="stat-icon stat-icon-green">💵</div><div class="stat-info"><h3>8.5M</h3><p>Revenus mois en cours</p><div class="trend">FCFA</div></div></div>
-            <div class="stat-card"><div class="stat-icon stat-icon-gold">🏦</div><div class="stat-info"><h3>850K</h3><p>Commissions</p><div class="trend">10% des revenus</div></div></div>
-            <div class="stat-card"><div class="stat-icon stat-icon-red">⚠️</div><div class="stat-info"><h3>2</h3><p>Loyers en retard</p></div></div>
-            <div class="stat-card"><div class="stat-icon stat-icon-blue">📦</div><div class="stat-info"><h3>102M</h3><p>Revenus annuels</p><div class="trend">FCFA</div></div></div>
+            <div class="stat-card"><div class="stat-icon stat-icon-green">💵</div><div class="stat-info"><h3 id="statRevMonth">—</h3><p>Revenus mois en cours</p><div class="trend">FCFA</div></div></div>
+            <div class="stat-card"><div class="stat-icon stat-icon-gold">🏦</div><div class="stat-info"><h3 id="statComm">—</h3><p>Commissions</p><div class="trend">10% des revenus</div></div></div>
+            <div class="stat-card"><div class="stat-icon stat-icon-red">⚠️</div><div class="stat-info"><h3 id="statRetard">—</h3><p>Loyers en retard</p></div></div>
+            <div class="stat-card"><div class="stat-icon stat-icon-blue">📦</div><div class="stat-info"><h3 id="statRevYear">—</h3><p>Revenus annuels</p><div class="trend">FCFA</div></div></div>
           </div>
           <div class="dash-table-wrap" style="margin-top:24px">
             <div class="dash-table-header"><h3>Historique paiements</h3><button class="dash-btn dash-btn-gold" onclick="exportPDF()">📄 Exporter PDF</button></div>
@@ -1038,9 +1038,9 @@ tbody td{padding:14px 16px;font-size:13px;color:var(--text-body)}
           </div>
           <div class="stats-grid">
             <div class="stat-card"><div class="stat-icon stat-icon-blue">📋</div><div class="stat-info"><h3>2</h3><p>Demandes assignées</p></div></div>
-            <div class="stat-card"><div class="stat-icon stat-icon-gold">🚗</div><div class="stat-info"><h3>8</h3><p>Visites ce mois</p></div></div>
-            <div class="stat-card"><div class="stat-icon stat-icon-green">📞</div><div class="stat-info"><h3>15</h3><p>Clients contactés</p></div></div>
-            <div class="stat-card"><div class="stat-icon stat-icon-blue">✅</div><div class="stat-info"><h3>3</h3><p>Contrats conclus</p></div></div>
+            <div class="stat-card"><div class="stat-icon stat-icon-gold">🚗</div><div class="stat-info"><h3 id="agentStatVisites">0</h3><p>Visites ce mois</p></div></div>
+            <div class="stat-card"><div class="stat-icon stat-icon-green">📞</div><div class="stat-info"><h3 id="agentStatContacts">0</h3><p>Clients contactés</p></div></div>
+            <div class="stat-card"><div class="stat-icon stat-icon-blue">✅</div><div class="stat-info"><h3 id="agentStatContrats">0</h3><p>Contrats conclus</p></div></div>
           </div>
           <div class="dash-table-wrap" style="margin-top:24px">
             <div class="dash-table-header"><h3>Mes demandes assignées</h3></div>
@@ -1106,7 +1106,7 @@ tbody td{padding:14px 16px;font-size:13px;color:var(--text-body)}
               <div class="form-group"><label>Prénom</label><input type="text" id="agentPrenom" value="Agent"></div>
               <div class="form-group"><label>Nom</label><input type="text" id="agentNom" value="CABISEN"></div>
             </div>
-            <div class="form-group"><label>Email</label><input type="email" value="agent@cabisen.sn"></div>
+            <div class="form-group"><label>Email</label><input type="email" id="agentEmailField" value="agent@cabisen.sn"></div>
             <div class="form-group"><label>Téléphone</label><input type="tel" value="+221 77 000 00 00"></div>
             <div class="form-group"><label>Changer mot de passe</label><input type="password" placeholder="Nouveau mot de passe"></div>
             <div class="form-group"><label>Confirmer mot de passe</label><input type="password" placeholder="Confirmer le mot de passe"></div>
@@ -1127,7 +1127,7 @@ tbody td{padding:14px 16px;font-size:13px;color:var(--text-body)}
     <div class="form-group"><label>Email</label><input type="email" id="newAgentEmail" placeholder="email@cabisen.sn"></div>
     <div class="form-group"><label>Téléphone</label><input type="tel" id="newAgentTel" placeholder="+221 77 000 00 00"></div>
     <div class="form-group"><label>Mot de passe temporaire</label><input type="text" id="newAgentPass" placeholder="Mot de passe" value="Agent2025"></div>
-    <div class="modal-footer"><button class="dash-btn" onclick="closeModal('addAgentModal')" style="background:var(--light-gray);color:var(--text-body)">Annuler</button><button class="dash-btn dash-btn-gold" onclick="addAgent()">✅ Ajouter</button></div>
+    <div class="modal-footer"><button class="dash-btn" onclick="closeModal('addAgentModal')" style="background:var(--light-gray);color:var(--text-body)">Annuler</button><button id="addAgentBtn" class="dash-btn dash-btn-gold" onclick="addAgent()">✅ Ajouter</button></div>
   </div>
 </div>
 <!-- Add Property Modal -->
@@ -1210,62 +1210,174 @@ tbody td{padding:14px 16px;font-size:13px;color:var(--text-body)}
   </div>
 </div>
 
-<script>
+<script type="module">
 // ============================================================
-// DATA STORE (localStorage)
+// FIREBASE INIT
 // ============================================================
-const DB = {
-  get(key, def=[]){try{return JSON.parse(localStorage.getItem('cabisen_'+key))||def}catch{return def}},
-  set(key,val){localStorage.setItem('cabisen_'+key,JSON.stringify(val))},
-  init(){
-    if(!this.get('inited_v2',false)){
-      this.set('inited_v2',true);
-      this.set('agents',[
-        {id:1,prenom:'Ibrahima',nom:'Diallo',email:'ibra@cabisen.sn',tel:'+221 77 111 22 33',statut:'Actif',biens:3,pass:'Agent2025'},
-        {id:2,prenom:'Fatou',nom:'Ndiaye',email:'fatou@cabisen.sn',tel:'+221 77 222 33 44',statut:'Actif',biens:2,pass:'Agent2025'},
-        {id:3,prenom:'Mamadou',nom:'Sow',email:'mamadou@cabisen.sn',tel:'+221 77 333 44 55',statut:'Suspendu',biens:1,pass:'Agent2025'}
-      ]);
-      this.set('properties',[
-        {id:1,title:'Villa de prestige — Almadies',type:'Villa',zone:'Almadies',price:'2 500 000',action:'Location',chambres:4,bains:3,desc:'Magnifique villa avec piscine et jardin.',dispo:'Disponible',emoji:'🏙️',photo:'https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=600&q=80'},
-        {id:2,title:'Appartement moderne — Plateau',type:'Appartement',zone:'Plateau',price:'850 000',action:'Location',chambres:2,bains:1,desc:'Appartement meublé vue mer.',dispo:'Disponible',emoji:'🏢',photo:'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&q=80'},
-        {id:3,title:'Bureau standing — Mermoz',type:'Bureau',zone:'Mermoz',price:'1 200 000',action:'Location',chambres:0,bains:2,desc:'Espace bureau 150m2 tout équipé.',dispo:'Occupé',emoji:'🏬',photo:'https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80'},
-        {id:4,title:'Maison familiale — Point E',type:'Maison',zone:'Point E',price:'75 000 000',action:'Vente',chambres:5,bains:3,desc:'Belle maison familiale dans quartier résidentiel.',dispo:'Disponible',emoji:'🏡',photo:'https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&q=80'},
-        {id:5,title:'Studio meublé — Ouakam',type:'Appartement',zone:'Ouakam',price:'450 000',action:'Location',chambres:1,bains:1,desc:'Studio moderne et lumineux.',dispo:'Disponible',emoji:'🏠',photo:'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&q=80'},
-        {id:6,title:'Villa luxe — Les Mamelles',type:'Villa',zone:'Les Mamelles',price:'3 800 000',action:'Location',chambres:6,bains:4,desc:'Villa d\'exception avec vue panoramique.',dispo:'Occupé',emoji:'🏰',photo:'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80'}
-      ]);
-      this.set('requests',[
-        {id:1,nom:'Ousmane Diop',tel:'+221 77 100 20 30',wa:'+221 77 100 20 30',email:'ousmane@gmail.com',type:'Villa',zone:'Almadies',budget:'3 000 000',chambres:'4 chambres',msg:'Cherche villa avec jardin pour famille.',statut:'Nouveau',assigne:null,date:'2025-01-15'},
-        {id:2,nom:'Aissatou Barry',tel:'+221 77 200 30 40',wa:'',email:'aissatou@yahoo.fr',type:'Appartement',zone:'Mermoz',budget:'700 000',chambres:'2 chambres',msg:'Appart calme et bien situé.',statut:'En cours',assigne:'Ibrahima Diallo',date:'2025-01-14'},
-        {id:3,nom:'Cheikh Mbodj',tel:'+221 77 300 40 50',wa:'+221 77 300 40 50',email:'',type:'Bureau',zone:'Plateau',budget:'1 500 000',chambres:'',msg:'Bureau pour cabinet médical.',statut:'Traité',assigne:'Fatou Ndiaye',date:'2025-01-13'},
-        {id:4,nom:'Mariama Camara',tel:'+221 77 400 50 60',wa:'+221 77 400 50 60',email:'mariama@cabisen.sn',type:'Maison',zone:'Point E',budget:'50 000 000',chambres:'5+ chambres',msg:'Maison pour résidence principale.',statut:'Nouveau',assigne:null,date:'2025-01-12'}
-      ]);
-      this.set('reports',[
-        {id:1,agent:'Ibrahima Diallo',date:'2025-01-15',visites:3,contacts:7,contrats:1,biens:'Villa Almadies, Appart Mermoz',notes:'Bonne journée, 1 contrat signé.'},
-        {id:2,agent:'Fatou Ndiaye',date:'2025-01-15',visites:2,contacts:5,contrats:0,biens:'Bureau Plateau',notes:'Prospect intéressé, RDV demain.'},
-        {id:3,agent:'Ibrahima Diallo',date:'2025-01-14',visites:4,contacts:8,contrats:2,biens:'Maison Point E, Studio Ouakam',notes:'Très productive.'}
-      ]);
-      this.set('payments',[
-        {id:1,date:'2025-01-01',bien:'Villa Almadies',locataire:'Ousmane Diop',montant:'2 500 000',type:'Loyer',statut:'Payé'},
-        {id:2,date:'2025-01-01',bien:'Appart Plateau',locataire:'Fatou Kane',montant:'850 000',type:'Loyer',statut:'Payé'},
-        {id:3,date:'2025-01-05',bien:'Bureau Mermoz',locataire:'Cheikh Corp',montant:'1 200 000',type:'Loyer',statut:'En retard'},
-        {id:4,date:'2024-12-01',bien:'Villa Mamelles',locataire:'Aliou Bah',montant:'3 800 000',type:'Loyer',statut:'Payé'},
-        {id:5,date:'2025-01-10',bien:'Studio Ouakam',locataire:'Ndéye Sy',montant:'450 000',type:'Loyer',statut:'En retard'}
-      ]);
-    }
-  }
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, doc, addDoc, setDoc, getDoc, getDocs, updateDoc, deleteDoc, onSnapshot, query, orderBy, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged, updatePassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBq63bTi5YwQ03YqJEIe1fdTFpt1Ls-iyM",
+  authDomain: "cabisen-ea893.firebaseapp.com",
+  projectId: "cabisen-ea893",
+  storageBucket: "cabisen-ea893.firebasestorage.app",
+  messagingSenderId: "787328332876",
+  appId: "1:787328332876:web:8bc78d41b647ade4ceb0e9",
+  measurementId: "G-SP83783JY0"
 };
-DB.init();
+
+const app = initializeApp(firebaseConfig);
+const db  = getFirestore(app);
+const auth = getAuth(app);
 
 // ============================================================
-// AUTH USERS
+// SEED DATA — runs once to populate Firestore if empty
 // ============================================================
-const USERS = [
-  {username:'Cabisen123',password:'Ndiaye419',role:'dg'},
-  {username:'ibra@cabisen.sn',password:'Agent2025',role:'agent',name:'Ibrahima Diallo'},
-  {username:'fatou@cabisen.sn',password:'Agent2025',role:'agent',name:'Fatou Ndiaye'},
-  {username:'mamadou@cabisen.sn',password:'Agent2025',role:'agent',name:'Mamadou Sow'}
-];
+async function seedIfEmpty(){
+  try{
+    const snap = await getDocs(collection(db,'properties'));
+    if(!snap.empty) return; // already seeded
+    const props=[
+      {title:'Villa de prestige — Almadies',type:'Villa',zone:'Almadies',price:2500000,action:'Location',chambres:4,bains:3,desc:'Magnifique villa avec piscine et jardin privé.',dispo:'Disponible',photo:'https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=600&q=80'},
+      {title:'Appartement moderne — Plateau',type:'Appartement',zone:'Plateau',price:850000,action:'Location',chambres:2,bains:1,desc:'Appartement meublé vue mer, tout confort.',dispo:'Disponible',photo:'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&q=80'},
+      {title:'Bureau standing — Mermoz',type:'Bureau',zone:'Mermoz',price:1200000,action:'Location',chambres:0,bains:2,desc:'Espace bureau 150m² tout équipé.',dispo:'Occupé',photo:'https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80'},
+      {title:'Maison familiale — Point E',type:'Maison',zone:'Point E',price:75000000,action:'Vente',chambres:5,bains:3,desc:'Belle maison familiale dans quartier résidentiel.',dispo:'Disponible',photo:'https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&q=80'},
+      {title:'Studio meublé — Ouakam',type:'Appartement',zone:'Ouakam',price:450000,action:'Location',chambres:1,bains:1,desc:'Studio moderne et lumineux.',dispo:'Disponible',photo:'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&q=80'},
+      {title:'Villa luxe — Les Mamelles',type:'Villa',zone:'Les Mamelles',price:3800000,action:'Location',chambres:6,bains:4,desc:"Villa d'exception avec vue panoramique.",dispo:'Occupé',photo:'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80'}
+    ];
+    for(const p of props) await addDoc(collection(db,'properties'),{...p,createdAt:serverTimestamp()});
+
+    const requests=[
+      {nom:'Ousmane Diop',tel:'+221 77 100 20 30',wa:'+221 77 100 20 30',email:'ousmane@gmail.com',type:'Villa',zone:'Almadies',budget:3000000,chambres:'4 chambres',msg:'Cherche villa avec jardin pour famille.',statut:'Nouveau',assigne:'',date:'2025-01-15'},
+      {nom:'Aissatou Barry',tel:'+221 77 200 30 40',wa:'',email:'aissatou@yahoo.fr',type:'Appartement',zone:'Mermoz',budget:700000,chambres:'2 chambres',msg:'Appart calme et bien situé.',statut:'En cours',assigne:'Ibrahima Diallo',date:'2025-01-14'},
+      {nom:'Cheikh Mbodj',tel:'+221 77 300 40 50',wa:'+221 77 300 40 50',email:'',type:'Bureau',zone:'Plateau',budget:1500000,chambres:'',msg:'Bureau pour cabinet médical.',statut:'Traité',assigne:'Fatou Ndiaye',date:'2025-01-13'},
+      {nom:'Mariama Camara',tel:'+221 77 400 50 60',wa:'+221 77 400 50 60',email:'mariama@cabisen.sn',type:'Maison',zone:'Point E',budget:50000000,chambres:'5+ chambres',msg:'Maison pour résidence principale.',statut:'Nouveau',assigne:'',date:'2025-01-12'}
+    ];
+    for(const r of requests) await addDoc(collection(db,'requests'),{...r,createdAt:serverTimestamp()});
+
+    const payments=[
+      {date:'2025-01-01',bien:'Villa Almadies',locataire:'Ousmane Diop',montant:2500000,type:'Loyer',statut:'Payé',mois:'Janvier'},
+      {date:'2025-01-01',bien:'Appart Plateau',locataire:'Fatou Kane',montant:850000,type:'Loyer',statut:'Payé',mois:'Janvier'},
+      {date:'2025-01-05',bien:'Bureau Mermoz',locataire:'Cheikh Corp',montant:1200000,type:'Loyer',statut:'En retard',mois:'Janvier'},
+      {date:'2024-12-01',bien:'Villa Mamelles',locataire:'Aliou Bah',montant:3800000,type:'Loyer',statut:'Payé',mois:'Décembre'},
+      {date:'2025-01-10',bien:'Studio Ouakam',locataire:'Ndéye Sy',montant:450000,type:'Loyer',statut:'En retard',mois:'Janvier'},
+      {date:'2024-11-01',bien:'Villa Almadies',locataire:'Ousmane Diop',montant:2500000,type:'Loyer',statut:'Payé',mois:'Novembre'},
+      {date:'2024-10-01',bien:'Villa Almadies',locataire:'Ousmane Diop',montant:2500000,type:'Loyer',statut:'Payé',mois:'Octobre'},
+      {date:'2024-09-01',bien:'Appart Plateau',locataire:'Fatou Kane',montant:850000,type:'Loyer',statut:'Payé',mois:'Septembre'}
+    ];
+    for(const p of payments) await addDoc(collection(db,'payments'),{...p,createdAt:serverTimestamp()});
+
+    const reports=[
+      {agent:'Ibrahima Diallo',agentEmail:'ibra@cabisen.sn',date:'2025-01-15',visites:3,contacts:7,contrats:1,biens:'Villa Almadies, Appart Mermoz',notes:'Bonne journée, 1 contrat signé.'},
+      {agent:'Fatou Ndiaye',agentEmail:'fatou@cabisen.sn',date:'2025-01-15',visites:2,contacts:5,contrats:0,biens:'Bureau Plateau',notes:'Prospect intéressé, RDV demain.'},
+      {agent:'Ibrahima Diallo',agentEmail:'ibra@cabisen.sn',date:'2025-01-14',visites:4,contacts:8,contrats:2,biens:'Maison Point E, Studio Ouakam',notes:'Très productive.'}
+    ];
+    for(const r of reports) await addDoc(collection(db,'reports'),{...r,createdAt:serverTimestamp()});
+
+    // Create DG account in Firebase Auth
+    try{
+      await createUserWithEmailAndPassword(auth,'dg@cabisen.sn','Ndiaye419');
+      await setDoc(doc(db,'users','dg@cabisen.sn'),{role:'dg',name:'Directeur Général',email:'dg@cabisen.sn',username:'Cabisen123'});
+    }catch(e){ /* already exists */ }
+
+    // Create demo agents in Firebase Auth
+    const demoAgents=[
+      {email:'ibra@cabisen.sn',pass:'Agent2025',name:'Ibrahima Diallo',tel:'+221 77 111 22 33'},
+      {email:'fatou@cabisen.sn',pass:'Agent2025',name:'Fatou Ndiaye',tel:'+221 77 222 33 44'},
+      {email:'mamadou@cabisen.sn',pass:'Agent2025',name:'Mamadou Sow',tel:'+221 77 333 44 55'}
+    ];
+    for(const a of demoAgents){
+      try{
+        const uc = await createUserWithEmailAndPassword(auth,a.email,a.pass);
+        await setDoc(doc(db,'users',a.email),{role:'agent',name:a.name,email:a.email,tel:a.tel,statut:'Actif',biens:0,pass:a.pass,createdAt:serverTimestamp()});
+        await addDoc(collection(db,'agents'),{prenom:a.name.split(' ')[0],nom:a.name.split(' ').slice(1).join(' '),email:a.email,tel:a.tel,statut:'Actif',biens:0,pass:a.pass,createdAt:serverTimestamp()});
+      }catch(e){ /* already exists */ }
+    }
+    // Sign back in as DG after seeding
+    await signOut(auth);
+    console.log('✅ Firestore seeded successfully');
+  }catch(e){ console.warn('Seed skipped or error:',e.message); }
+}
+
+// ============================================================
+// GLOBAL STATE
+// ============================================================
 let currentUser = null;
+let currentUserRole = null;
+let liveCharts = {};
+let unsubscribers = [];
+
+// Helper to format price
+const fmtPrice = n => Number(n).toLocaleString('fr-FR');
+
+// ============================================================
+// AUTH STATE OBSERVER
+// ============================================================
+onAuthStateChanged(auth, async (user) => {
+  if(user){
+    try{
+      const uDoc = await getDoc(doc(db,'users',user.email));
+      if(uDoc.exists()){
+        currentUser = {...uDoc.data(), uid: user.uid};
+        currentUserRole = currentUser.role;
+        if(currentUserRole==='dg'){
+          showPage('dg');
+          initDGDashboard();
+        } else {
+          showPage('agent');
+          initAgentDashboard(currentUser);
+        }
+      }
+    }catch(e){ console.warn('Auth state error:',e); }
+  } else {
+    currentUser = null;
+    currentUserRole = null;
+  }
+});
+
+// ============================================================
+// LOGIN — Firebase Auth
+// ============================================================
+async function doLogin(){
+  const inputU = document.getElementById('loginUser').value.trim();
+  const inputP = document.getElementById('loginPass').value.trim();
+  const err = document.getElementById('loginError');
+  const btn = document.querySelector('.login-btn');
+  btn.textContent='Connexion en cours...';btn.disabled=true;
+  err.classList.remove('show');
+
+  // Map username "Cabisen123" → DG email
+  let email = inputU;
+  if(inputU === 'Cabisen123') email = 'dg@cabisen.sn';
+
+  try{
+    await signInWithEmailAndPassword(auth, email, inputP);
+    // onAuthStateChanged handles redirect
+  } catch(e){
+    err.textContent = '❌ Identifiant ou mot de passe incorrect.';
+    err.classList.add('show');
+  } finally {
+    btn.textContent='🔐 Se connecter'; btn.disabled=false;
+  }
+}
+window.doLogin = doLogin;
+
+async function logout(){
+  unsubscribers.forEach(u=>u());
+  unsubscribers=[];
+  await signOut(auth);
+  showPage('home');
+  document.getElementById('navbar').style.display='block';
+}
+window.logout = logout;
+
+function togglePW(){
+  const inp=document.getElementById('loginPass');
+  inp.type=inp.type==='password'?'text':'password';
+}
+window.togglePW = togglePW;
 
 // ============================================================
 // PAGE NAVIGATION
@@ -1277,37 +1389,17 @@ function showPage(pg){
   const nb=document.getElementById('navbar');
   if(nb)nb.style.display=(pg==='dg'||pg==='agent')?'none':'block';
 }
+window.showPage = showPage;
+
 function scrollTo(id){
   setTimeout(()=>{const el=document.querySelector(id);if(el)el.scrollIntoView({behavior:'smooth'})},100);
 }
-function toggleMobileMenu(){
-  const m=document.getElementById('mobileMenu');
-  m.classList.toggle('open');
-}
+window.scrollTo = scrollTo;
 
-// ============================================================
-// LOGIN
-// ============================================================
-function doLogin(){
-  const u=document.getElementById('loginUser').value.trim();
-  const p=document.getElementById('loginPass').value.trim();
-  const err=document.getElementById('loginError');
-  const user=USERS.find(x=>x.username===u&&x.password===p);
-  if(!user){err.classList.add('show');return}
-  err.classList.remove('show');
-  currentUser=user;
-  if(user.role==='dg'){showPage('dg');initDGDashboard()}
-  else{showPage('agent');initAgentDashboard(user)}
+function toggleMobileMenu(){
+  document.getElementById('mobileMenu').classList.toggle('open');
 }
-function logout(){
-  currentUser=null;
-  showPage('home');
-  document.getElementById('navbar').style.display='block';
-}
-function togglePW(){
-  const inp=document.getElementById('loginPass');
-  inp.type=inp.type==='password'?'text':'password';
-}
+window.toggleMobileMenu = toggleMobileMenu;
 
 // ============================================================
 // TOAST
@@ -1318,395 +1410,571 @@ function showToast(msg,type='success'){
   t.className='toast '+type+' show';
   setTimeout(()=>t.classList.remove('show'),3500);
 }
+window.showToast = showToast;
 
 // ============================================================
 // MODALS
 // ============================================================
 function openModal(id){document.getElementById(id).classList.add('open')}
 function closeModal(id){document.getElementById(id).classList.remove('open')}
+window.openModal=openModal; window.closeModal=closeModal;
 document.querySelectorAll('.modal-overlay').forEach(o=>{
   o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open')});
 });
 
 // ============================================================
-// DG DASHBOARD
+// DG DASHBOARD — Full Firebase Real-Time
 // ============================================================
 function initDGDashboard(){
   const now=new Date();
   document.getElementById('dgTabDate').textContent=now.toLocaleDateString('fr-FR',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
-  renderDGAgents();
-  renderDGProperties();
-  renderDGRequests();
-  renderDGFinance();
-  renderDGReports();
-  renderRecentRequests();
-  updateStatCounts();
-  setTimeout(()=>{initDGCharts()},300);
+  listenAgents();
+  listenProperties();
+  listenRequests();
+  listenPayments();
+  listenReports();
+  setTimeout(()=>initDGCharts(),600);
 }
+
 function dgTab(name){
   document.querySelectorAll('#page-dg .dash-section').forEach(s=>s.classList.remove('active'));
   document.querySelectorAll('#page-dg .sidebar-link').forEach(l=>l.classList.remove('active'));
-  document.getElementById('dg-'+name).classList.add('active');
-  event&&event.currentTarget&&event.currentTarget.classList.add('active');
+  const el=document.getElementById('dg-'+name);
+  if(el)el.classList.add('active');
   const titles={overview:'Vue d\'ensemble',analytics:'Analytiques',agents:'Gestion des agents',properties:'Gestion des biens',requests:'Demandes clients',finance:'Finance & Paiements',reports:'Rapports',sitecontrol:'Contrôle du site',settings:'Paramètres'};
   document.getElementById('dgTabTitle').textContent=titles[name]||name;
-  document.querySelectorAll('#page-dg .sidebar-link').forEach(l=>{if(l.getAttribute('onclick')&&l.getAttribute('onclick').includes(name))l.classList.add('active')});
-  if(name==='analytics'){setTimeout(initAnalyticsCharts,300)}
+  document.querySelectorAll('#page-dg .sidebar-link').forEach(l=>{if(l.getAttribute('onclick')&&l.getAttribute('onclick').includes("'"+name+"'"))l.classList.add('active')});
+  if(name==='analytics') setTimeout(initAnalyticsCharts,400);
 }
-function updateStatCounts(){
-  const props=DB.get('properties');
-  const reqs=DB.get('requests');
-  const agents=DB.get('agents').filter(a=>a.statut==='Actif');
-  document.getElementById('statBiens').textContent=props.length;
-  document.getElementById('statDemandes').textContent=reqs.filter(r=>r.statut==='Nouveau').length;
-  const ac=document.getElementById('agentCount');if(ac)ac.textContent=agents.length;
-  const pc=document.getElementById('propCount');if(pc)pc.textContent=props.length;
+window.dgTab = dgTab;
+
+// ── REAL-TIME LISTENERS ──────────────────────────────────────
+
+function listenAgents(){
+  const unsub = onSnapshot(query(collection(db,'agents'),orderBy('createdAt','desc')), snap=>{
+    const agents = snap.docs.map(d=>({id:d.id,...d.data()}));
+    renderDGAgents(agents);
+    // Update counts
+    const active = agents.filter(a=>a.statut==='Actif').length;
+    const ac=document.getElementById('agentCount'); if(ac)ac.textContent=active;
+  });
+  unsubscribers.push(unsub);
 }
 
-// AGENTS TABLE
-function renderDGAgents(){
-  const agents=DB.get('agents');
-  const tb=document.getElementById('agentsTable');
-  if(!tb)return;
+function listenProperties(){
+  const unsub = onSnapshot(collection(db,'properties'), snap=>{
+    const props = snap.docs.map(d=>({id:d.id,...d.data()}));
+    renderDGPropertiesTable(props);
+    renderPropertiesPublic(props);
+    const pc=document.getElementById('propCount'); if(pc)pc.textContent=props.length;
+    const sb=document.getElementById('statBiens'); if(sb)sb.textContent=props.length;
+  });
+  unsubscribers.push(unsub);
+}
+
+function listenRequests(){
+  const unsub = onSnapshot(query(collection(db,'requests'),orderBy('createdAt','desc')), snap=>{
+    const reqs = snap.docs.map(d=>({id:d.id,...d.data()}));
+    renderRequestsTable(reqs);
+    renderRecentRequests(reqs);
+    const newCount = reqs.filter(r=>r.statut==='Nouveau').length;
+    const sd=document.getElementById('statDemandes'); if(sd)sd.textContent=newCount;
+    // Update chart data
+    updateZoneChart(reqs);
+  });
+  unsubscribers.push(unsub);
+}
+
+function listenPayments(){
+  const unsub = onSnapshot(query(collection(db,'payments'),orderBy('createdAt','desc')), snap=>{
+    const pays = snap.docs.map(d=>({id:d.id,...d.data()}));
+    renderFinanceTable(pays);
+    updateRevenueStats(pays);
+    updateRevenueChart(pays);
+  });
+  unsubscribers.push(unsub);
+}
+
+function listenReports(){
+  const unsub = onSnapshot(query(collection(db,'reports'),orderBy('createdAt','desc')), snap=>{
+    const reps = snap.docs.map(d=>({id:d.id,...d.data()}));
+    renderReportsTable(reps);
+    updateAgentActivityChart(reps);
+  });
+  unsubscribers.push(unsub);
+}
+
+// ── REVENUE STATS FROM REAL DATA ─────────────────────────────
+function updateRevenueStats(pays){
+  const now = new Date();
+  const thisMonth = pays.filter(p=>p.statut==='Payé'&&p.date&&p.date.startsWith(now.getFullYear()+'-'+(String(now.getMonth()+1).padStart(2,'0'))));
+  const totalMonth = thisMonth.reduce((s,p)=>s+Number(p.montant||0),0);
+  const totalYear = pays.filter(p=>p.statut==='Payé').reduce((s,p)=>s+Number(p.montant||0),0);
+  const retard = pays.filter(p=>p.statut==='En retard').length;
+  const commission = Math.round(totalMonth*0.1);
+
+  const sm=document.getElementById('statRevMonth'); if(sm)sm.textContent=fmtPrice(totalMonth);
+  const sc=document.getElementById('statComm'); if(sc)sc.textContent=fmtPrice(commission);
+  const sr=document.getElementById('statRetard'); if(sr)sr.textContent=retard;
+  const sy=document.getElementById('statRevYear'); if(sy)sy.textContent=fmtPrice(totalYear);
+}
+
+// ── RENDER AGENTS TABLE ──────────────────────────────────────
+function renderDGAgents(agents){
+  const tb=document.getElementById('agentsTable'); if(!tb)return;
+  if(!agents.length){tb.innerHTML='<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--mid-gray)">Aucun agent enregistré</td></tr>';return}
   tb.innerHTML=agents.map(a=>`
     <tr>
-      <td class="td-bold"><div style="display:flex;align-items:center;gap:10px"><div style="width:36px;height:36px;background:linear-gradient(135deg,var(--navy),var(--navy-light));border-radius:10px;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:13px;flex-shrink:0">${a.prenom[0]}${a.nom[0]}</div>${a.prenom} ${a.nom}</div></td>
-      <td><code style="background:#f0f4ff;padding:3px 8px;border-radius:6px;font-size:12px;color:var(--navy)">${a.email}</code></td>
-      <td>${a.tel}</td>
-      <td><div style="display:flex;flex-direction:column;gap:4px">
-        <div style="font-size:11px;color:var(--mid-gray);font-weight:600">IDENTIFIANT:</div>
-        <code style="background:#f0f4ff;padding:3px 8px;border-radius:6px;font-size:12px;color:var(--navy);font-weight:700">${a.email}</code>
-        <div style="font-size:11px;color:var(--mid-gray);font-weight:600;margin-top:2px">MOT DE PASSE:</div>
-        <div style="display:flex;align-items:center;gap:6px">
-          <code id="pw-${a.id}" style="background:#fff3cd;padding:3px 8px;border-radius:6px;font-size:12px;color:#92400e;font-weight:700;filter:blur(4px);cursor:pointer;transition:all 0.2s" onclick="revealPW(${a.id})" title="Cliquer pour afficher">${a.pass}</code>
-          <button style="padding:3px 8px;background:#e8f0ff;color:var(--navy);border:none;border-radius:6px;font-size:11px;cursor:pointer;font-weight:600" onclick="revealPW(${a.id})">👁️</button>
-        </div>
+      <td class="td-bold"><div style="display:flex;align-items:center;gap:10px">
+        <div style="width:36px;height:36px;background:linear-gradient(135deg,var(--navy),var(--navy-light));border-radius:10px;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:13px;flex-shrink:0">${(a.prenom||'?')[0]}${(a.nom||'?')[0]}</div>
+        ${a.prenom||''} ${a.nom||''}
       </div></td>
-      <td><span class="badge ${a.statut==='Actif'?'badge-success':'badge-danger'}">${a.statut}</span></td>
-      <td>${a.biens}</td>
+      <td><code style="background:#f0f4ff;padding:3px 8px;border-radius:6px;font-size:12px;color:var(--navy)">${a.email||''}</code></td>
+      <td>${a.tel||'—'}</td>
+      <td>
+        <div style="font-size:11px;color:var(--mid-gray);font-weight:600">IDENTIFIANT:</div>
+        <code style="background:#f0f4ff;padding:3px 8px;border-radius:6px;font-size:12px;color:var(--navy);font-weight:700;display:inline-block;margin:2px 0">${a.email||''}</code>
+        <div style="font-size:11px;color:var(--mid-gray);font-weight:600;margin-top:4px">MOT DE PASSE:</div>
+        <div style="display:flex;align-items:center;gap:6px;margin-top:2px">
+          <code id="pw-${a.id}" style="background:#fff3cd;padding:3px 8px;border-radius:6px;font-size:12px;color:#92400e;font-weight:700;filter:blur(4px);cursor:pointer;transition:all 0.2s" onclick="revealPW('${a.id}')">${a.pass||'Agent2025'}</code>
+          <button style="padding:3px 8px;background:#e8f0ff;color:var(--navy);border:none;border-radius:6px;font-size:11px;cursor:pointer;font-weight:600" onclick="revealPW('${a.id}')">👁️</button>
+        </div>
+      </td>
+      <td><span class="badge ${a.statut==='Actif'?'badge-success':'badge-danger'}">${a.statut||'Actif'}</span></td>
+      <td>${a.biens||0}</td>
       <td><div class="td-actions">
-        <button class="dash-btn dash-btn-sm dash-btn-primary" onclick="openEditAgentModal(${a.id})">✏️ Éditer</button>
-        <button class="dash-btn dash-btn-sm" style="background:#fff3ee;color:#e17055" onclick="toggleAgentStatus(${a.id})">${a.statut==='Actif'?'⏸️ Suspendre':'▶️ Activer'}</button>
-        <button class="dash-btn dash-btn-sm dash-btn-danger" onclick="deleteAgent(${a.id})">🗑️</button>
+        <button class="dash-btn dash-btn-sm dash-btn-primary" onclick="openEditAgentModal('${a.id}','${a.prenom}','${a.nom}','${a.email}','${a.tel||''}')">✏️ Éditer</button>
+        <button class="dash-btn dash-btn-sm" style="background:#fff3ee;color:#e17055" onclick="toggleAgentStatus('${a.id}','${a.statut}')">${a.statut==='Actif'?'⏸️ Suspendre':'▶️ Activer'}</button>
+        <button class="dash-btn dash-btn-sm dash-btn-danger" onclick="deleteAgent('${a.id}')">🗑️</button>
       </div></td>
     </tr>`).join('');
 }
+
 function revealPW(id){
   const el=document.getElementById('pw-'+id);
   if(el){el.style.filter=el.style.filter?'':'blur(4px)'}
 }
-function addAgent(){
-  const agents=DB.get('agents');
+window.revealPW=revealPW;
+
+// ── ADD AGENT ────────────────────────────────────────────────
+async function addAgent(){
   const prenom=document.getElementById('newAgentPrenom').value.trim();
   const nom=document.getElementById('newAgentNom').value.trim();
-  const email=document.getElementById('newAgentEmail').value.trim();
+  const email=document.getElementById('newAgentEmail').value.trim().toLowerCase();
   const tel=document.getElementById('newAgentTel').value.trim();
   const pass=document.getElementById('newAgentPass').value||'Agent2025';
-  if(!prenom||!nom){showToast('Remplissez prénom et nom','error');return}
-  if(!email){showToast('Remplissez l\'email (sert d\'identifiant)','error');return}
-  const newId=Math.max(...agents.map(a=>a.id),0)+1;
-  agents.push({id:newId,prenom,nom,email,tel,statut:'Actif',biens:0,pass});
-  DB.set('agents',agents);
-  USERS.push({username:email,password:pass,role:'agent',name:prenom+' '+nom});
-  renderDGAgents();updateStatCounts();closeModal('addAgentModal');
-  // Show credentials popup
-  document.getElementById('credAgent').textContent=prenom+' '+nom;
-  document.getElementById('credEmail').textContent=email;
-  document.getElementById('credPass').textContent=pass;
-  openModal('credentialsModal');
-  document.getElementById('newAgentPrenom').value='';document.getElementById('newAgentNom').value='';document.getElementById('newAgentEmail').value='';document.getElementById('newAgentTel').value='';document.getElementById('newAgentPass').value='Agent2025';
+  if(!prenom||!nom||!email){showToast('Remplissez prénom, nom et email','error');return}
+  const btn=document.getElementById('addAgentBtn');
+  btn.textContent='Création...';btn.disabled=true;
+  try{
+    // Create Firebase Auth user
+    const currentSession = auth.currentUser;
+    await createUserWithEmailAndPassword(auth,email,pass);
+    // Save to Firestore
+    await setDoc(doc(db,'users',email),{role:'agent',name:prenom+' '+nom,email,tel,statut:'Actif',biens:0,pass,createdAt:serverTimestamp()});
+    await addDoc(collection(db,'agents'),{prenom,nom,email,tel,statut:'Actif',biens:0,pass,createdAt:serverTimestamp()});
+    // Sign back in as DG
+    await signInWithEmailAndPassword(auth,'dg@cabisen.sn','Ndiaye419');
+    // Show credentials
+    document.getElementById('credAgent').textContent=prenom+' '+nom;
+    document.getElementById('credEmail').textContent=email;
+    document.getElementById('credPass').textContent=pass;
+    closeModal('addAgentModal');
+    openModal('credentialsModal');
+    // Reset form
+    ['newAgentPrenom','newAgentNom','newAgentEmail','newAgentTel'].forEach(id=>document.getElementById(id).value='');
+    document.getElementById('newAgentPass').value='Agent2025';
+    showToast('Agent '+prenom+' '+nom+' créé ✅');
+  }catch(e){
+    if(e.code==='auth/email-already-in-use') showToast('Cet email est déjà utilisé','error');
+    else showToast('Erreur: '+e.message,'error');
+  } finally { btn.textContent='✅ Ajouter';btn.disabled=false; }
 }
-function openEditAgentModal(id){
-  const a=DB.get('agents').find(x=>x.id===id);
-  if(!a)return;
+window.addAgent=addAgent;
+
+async function toggleAgentStatus(id,current){
+  const newStatus = current==='Actif'?'Suspendu':'Actif';
+  await updateDoc(doc(db,'agents',id),{statut:newStatus});
+  showToast('Statut changé: '+newStatus);
+}
+window.toggleAgentStatus=toggleAgentStatus;
+
+async function deleteAgent(id){
+  if(!confirm('Supprimer cet agent définitivement ?'))return;
+  await deleteDoc(doc(db,'agents',id));
+  showToast('Agent supprimé','error');
+}
+window.deleteAgent=deleteAgent;
+
+function openEditAgentModal(id,prenom,nom,email,tel){
   document.getElementById('editAgentId').value=id;
-  document.getElementById('editAgentPrenom').value=a.prenom;
-  document.getElementById('editAgentNom').value=a.nom;
-  document.getElementById('editAgentEmail').value=a.email;
-  document.getElementById('editAgentTel').value=a.tel;
-  document.getElementById('editAgentPass').value=a.pass;
+  document.getElementById('editAgentPrenom').value=prenom;
+  document.getElementById('editAgentNom').value=nom;
+  document.getElementById('editAgentEmail').value=email;
+  document.getElementById('editAgentTel').value=tel;
+  document.getElementById('editAgentPass').value='';
   openModal('editAgentModal');
 }
-function saveEditAgent(){
-  const id=parseInt(document.getElementById('editAgentId').value);
-  const agents=DB.get('agents');
-  const a=agents.find(x=>x.id===id);
-  if(!a)return;
-  a.prenom=document.getElementById('editAgentPrenom').value;
-  a.nom=document.getElementById('editAgentNom').value;
-  a.email=document.getElementById('editAgentEmail').value;
-  a.tel=document.getElementById('editAgentTel').value;
-  const newPass=document.getElementById('editAgentPass').value;
-  if(newPass)a.pass=newPass;
-  DB.set('agents',agents);
-  // Update USERS array
-  const u=USERS.find(x=>x.username===a.email||x.name===a.prenom+' '+a.nom);
-  if(u){u.username=a.email;if(newPass)u.password=newPass;u.name=a.prenom+' '+a.nom}
-  renderDGAgents();closeModal('editAgentModal');showToast('Agent modifié ✅','success');
-}
-function editAgent(id){openEditAgentModal(id)}
-function toggleAgentStatus(id){
-  const agents=DB.get('agents');
-  const a=agents.find(x=>x.id===id);
-  if(a){a.statut=a.statut==='Actif'?'Suspendu':'Actif';DB.set('agents',agents);renderDGAgents();showToast('Statut modifié ✅')}
-}
-function deleteAgent(id){
-  if(!confirm('Supprimer cet agent ?'))return;
-  const agents=DB.get('agents').filter(a=>a.id!==id);
-  DB.set('agents',agents);renderDGAgents();updateStatCounts();showToast('Agent supprimé','error');
-}
+window.openEditAgentModal=openEditAgentModal;
 
-// PROPERTIES TABLE
-function renderDGProperties(){
-  const props=DB.get('properties');
-  const tb=document.getElementById('propertiesTable');
-  if(!tb)return;
+async function saveEditAgent(){
+  const id=document.getElementById('editAgentId').value;
+  const prenom=document.getElementById('editAgentPrenom').value;
+  const nom=document.getElementById('editAgentNom').value;
+  const email=document.getElementById('editAgentEmail').value;
+  const tel=document.getElementById('editAgentTel').value;
+  const newPass=document.getElementById('editAgentPass').value;
+  const updates={prenom,nom,email,tel};
+  if(newPass) updates.pass=newPass;
+  await updateDoc(doc(db,'agents',id),updates);
+  if(newPass) await setDoc(doc(db,'users',email),{pass:newPass},{merge:true});
+  closeModal('editAgentModal');
+  showToast('Agent modifié ✅');
+}
+window.saveEditAgent=saveEditAgent;
+
+// ── PROPERTIES TABLE ─────────────────────────────────────────
+function renderDGPropertiesTable(props){
+  const tb=document.getElementById('propertiesTable'); if(!tb)return;
+  if(!props.length){tb.innerHTML='<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--mid-gray)">Aucun bien enregistré</td></tr>';return}
   tb.innerHTML=props.map(p=>`
     <tr>
-      <td class="td-bold">${p.emoji||'🏠'} ${p.title}</td>
+      <td class="td-bold" style="display:flex;align-items:center;gap:10px">
+        <img src="${p.photo||''}" style="width:48px;height:40px;object-fit:cover;border-radius:8px;flex-shrink:0" onerror="this.style.display='none'">
+        ${p.title}
+      </td>
       <td><span class="tag">${p.type}</span></td>
       <td>${p.zone}</td>
-      <td style="font-weight:700;color:var(--navy)">${p.price} FCFA</td>
+      <td style="font-weight:700;color:var(--navy)">${fmtPrice(p.price)} FCFA</td>
       <td><span class="badge ${p.action==='Location'?'badge-info':'badge-gold'}">${p.action}</span></td>
       <td><span class="badge ${p.dispo==='Disponible'?'badge-success':'badge-danger'}">${p.dispo}</span></td>
       <td><div class="td-actions">
-        <button class="dash-btn dash-btn-sm dash-btn-primary" onclick="editProp(${p.id})">✏️</button>
-        <button class="dash-btn dash-btn-sm" style="background:#e8f0ff;color:var(--navy)" onclick="togglePropDispo(${p.id})">${p.dispo==='Disponible'?'🔒':'🔓'}</button>
-        <button class="dash-btn dash-btn-sm dash-btn-danger" onclick="deleteProp(${p.id})">🗑️</button>
+        <button class="dash-btn dash-btn-sm dash-btn-primary" onclick="openEditPropModal('${p.id}')">✏️</button>
+        <button class="dash-btn dash-btn-sm" style="background:#e8f0ff;color:var(--navy)" onclick="togglePropDispo('${p.id}','${p.dispo}')">${p.dispo==='Disponible'?'🔒':'🔓'}</button>
+        <button class="dash-btn dash-btn-sm dash-btn-danger" onclick="deleteProp('${p.id}')">🗑️</button>
       </div></td>
     </tr>`).join('');
 }
-function addProperty(){
-  const props=DB.get('properties');
+
+async function addProperty(){
   const title=document.getElementById('newPropTitle').value.trim();
   if(!title){showToast('Entrez le titre du bien','error');return}
-  const emojis={Villa:'🏰',Appartement:'🏢',Bureau:'🏬',Maison:'🏡',Terrain:'🌿'};
-  const defaultPhotos={
-    Villa:'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80',
-    Appartement:'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&q=80',
-    Bureau:'https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80',
-    Maison:'https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&q=80',
-    Terrain:'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600&q=80'
-  };
+  const defaultPhotos={Villa:'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80',Appartement:'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&q=80',Bureau:'https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80',Maison:'https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&q=80',Terrain:'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600&q=80'};
   const type=document.getElementById('newPropType').value;
-  props.push({id:Math.max(...props.map(p=>p.id),0)+1,title,type,zone:document.getElementById('newPropZone').value,price:document.getElementById('newPropPrice').value,action:document.getElementById('newPropAction').value,chambres:document.getElementById('newPropChambres').value||0,bains:document.getElementById('newPropBains').value||0,desc:document.getElementById('newPropDesc').value,dispo:document.getElementById('newPropDispo').value,emoji:emojis[type]||'🏠',photo:defaultPhotos[type]||'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=80'});
-  DB.set('properties',props);renderDGProperties();renderPropertiesPublic();updateStatCounts();closeModal('addPropModal');showToast('Bien ajouté ✅');
+  const data={title,type,zone:document.getElementById('newPropZone').value,price:Number(document.getElementById('newPropPrice').value.replace(/\s/g,'')||0),action:document.getElementById('newPropAction').value,chambres:Number(document.getElementById('newPropChambres').value||0),bains:Number(document.getElementById('newPropBains').value||0),desc:document.getElementById('newPropDesc').value,dispo:document.getElementById('newPropDispo').value,photo:defaultPhotos[type]||defaultPhotos.Villa,createdAt:serverTimestamp()};
+  await addDoc(collection(db,'properties'),data);
+  closeModal('addPropModal');
+  showToast('Bien ajouté ✅');
   document.getElementById('newPropTitle').value='';document.getElementById('newPropPrice').value='';
 }
-function editProp(id){showToast('Édition bien #'+id+' — fonction disponible','info')}
-function togglePropDispo(id){
-  const props=DB.get('properties');
-  const p=props.find(x=>x.id===id);
-  if(p){p.dispo=p.dispo==='Disponible'?'Occupé':'Disponible';DB.set('properties',props);renderDGProperties();renderPropertiesPublic();showToast('Disponibilité mise à jour ✅')}
-}
-function deleteProp(id){
-  if(!confirm('Supprimer ce bien ?'))return;
-  DB.set('properties',DB.get('properties').filter(p=>p.id!==id));
-  renderDGProperties();renderPropertiesPublic();updateStatCounts();showToast('Bien supprimé','error');
-}
+window.addProperty=addProperty;
 
-// REQUESTS TABLE
-function renderDGRequests(){
-  const reqs=DB.get('requests');
-  renderRequestsTable(reqs);
-  renderRecentRequests();
+function openEditPropModal(id){ showToast('Fonctionnalité édition bien #'+id,'info') }
+window.openEditPropModal=openEditPropModal;
+
+async function togglePropDispo(id,current){
+  const newDispo=current==='Disponible'?'Occupé':'Disponible';
+  await updateDoc(doc(db,'properties',id),{dispo:newDispo});
+  showToast('Disponibilité: '+newDispo);
 }
+window.togglePropDispo=togglePropDispo;
+
+async function deleteProp(id){
+  if(!confirm('Supprimer ce bien ?'))return;
+  await deleteDoc(doc(db,'properties',id));
+  showToast('Bien supprimé','error');
+}
+window.deleteProp=deleteProp;
+
+// ── REQUESTS TABLE ───────────────────────────────────────────
 function renderRequestsTable(reqs){
-  const tb=document.getElementById('requestsTable');
-  if(!tb)return;
-  const statusColors={Nouveau:'badge-danger',['En cours']:'badge-warning',Traité:'badge-success'};
+  const tb=document.getElementById('requestsTable'); if(!tb)return;
+  if(!reqs.length){tb.innerHTML='<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--mid-gray)">Aucune demande</td></tr>';return}
+  const sc={Nouveau:'badge-danger','En cours':'badge-warning',Traité:'badge-success'};
   tb.innerHTML=reqs.map(r=>`
     <tr>
       <td class="td-bold">${r.nom}</td>
       <td>${r.tel}</td>
       <td><span class="tag">${r.type}</span></td>
       <td>${r.zone}</td>
-      <td style="font-weight:600">${r.budget} FCFA</td>
-      <td><span class="badge ${statusColors[r.statut]||'badge-info'}">${r.statut}</span></td>
+      <td style="font-weight:600">${fmtPrice(r.budget||0)} FCFA</td>
+      <td><span class="badge ${sc[r.statut]||'badge-info'}">${r.statut}</span></td>
       <td><div class="td-actions">
-        <button class="dash-btn dash-btn-sm" style="background:#e8f0ff;color:var(--navy)" onclick="viewRequest(${r.id})">👁️</button>
-        <button class="dash-btn dash-btn-sm dash-btn-gold" onclick="changeReqStatus(${r.id})">🔄</button>
-        <button class="dash-btn dash-btn-sm dash-btn-danger" onclick="deleteRequest(${r.id})">🗑️</button>
+        <button class="dash-btn dash-btn-sm" style="background:#e8f0ff;color:var(--navy)" onclick="viewRequest('${r.id}')">👁️</button>
+        <button class="dash-btn dash-btn-sm dash-btn-gold" onclick="cycleReqStatus('${r.id}','${r.statut}')">🔄</button>
+        <button class="dash-btn dash-btn-sm dash-btn-danger" onclick="deleteRequest('${r.id}')">🗑️</button>
       </div></td>
     </tr>`).join('');
 }
-function filterRequests(q){
-  const reqs=DB.get('requests').filter(r=>r.nom.toLowerCase().includes(q.toLowerCase())||r.zone.toLowerCase().includes(q.toLowerCase())||r.type.toLowerCase().includes(q.toLowerCase()));
-  renderRequestsTable(reqs);
-}
-function viewRequest(id){
-  const r=DB.get('requests').find(x=>x.id===id);
-  if(!r)return;
+window.filterRequests=function(q){
+  document.querySelectorAll('#requestsTable tr').forEach(tr=>{
+    tr.style.display=tr.textContent.toLowerCase().includes(q.toLowerCase())?'':'none';
+  });
+};
+
+async function viewRequest(id){
+  const snap=await getDoc(doc(db,'requests',id));
+  if(!snap.exists())return;
+  const r=snap.data();
   document.getElementById('requestDetail').innerHTML=`
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-      <div><strong>Nom :</strong> ${r.nom}</div>
-      <div><strong>Téléphone :</strong> ${r.tel}</div>
-      <div><strong>WhatsApp :</strong> ${r.wa||'—'}</div>
-      <div><strong>Email :</strong> ${r.email||'—'}</div>
-      <div><strong>Type :</strong> ${r.type}</div>
-      <div><strong>Zone :</strong> ${r.zone}</div>
-      <div><strong>Budget :</strong> ${r.budget} FCFA</div>
-      <div><strong>Chambres :</strong> ${r.chambres||'—'}</div>
-      <div><strong>Statut :</strong> ${r.statut}</div>
-      <div><strong>Assigné à :</strong> ${r.assigne||'Non assigné'}</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
+      <div><strong>Nom :</strong> ${r.nom}</div><div><strong>Téléphone :</strong> ${r.tel}</div>
+      <div><strong>WhatsApp :</strong> ${r.wa||'—'}</div><div><strong>Email :</strong> ${r.email||'—'}</div>
+      <div><strong>Type :</strong> ${r.type}</div><div><strong>Zone :</strong> ${r.zone}</div>
+      <div><strong>Budget :</strong> ${fmtPrice(r.budget||0)} FCFA</div><div><strong>Chambres :</strong> ${r.chambres||'—'}</div>
+      <div><strong>Statut :</strong> <span class="badge badge-info">${r.statut}</span></div><div><strong>Assigné :</strong> ${r.assigne||'Non assigné'}</div>
     </div>
-    <div style="margin-top:16px"><strong>Message :</strong><p style="margin-top:6px;color:var(--text-body);line-height:1.6">${r.msg}</p></div>`;
+    <div><strong>Message :</strong><p style="margin-top:6px;line-height:1.6;color:var(--text-body)">${r.msg||'—'}</p></div>`;
   openModal('viewRequestModal');
 }
-function changeReqStatus(id){
-  const reqs=DB.get('requests');
-  const r=reqs.find(x=>x.id===id);
-  if(!r)return;
+window.viewRequest=viewRequest;
+
+async function cycleReqStatus(id,current){
   const statuses=['Nouveau','En cours','Traité'];
-  const idx=statuses.indexOf(r.statut);
-  r.statut=statuses[(idx+1)%statuses.length];
-  DB.set('requests',reqs);renderDGRequests();showToast('Statut: '+r.statut);
+  const next=statuses[(statuses.indexOf(current)+1)%statuses.length];
+  await updateDoc(doc(db,'requests',id),{statut:next});
+  showToast('Statut: '+next);
 }
-function deleteRequest(id){
+window.cycleReqStatus=cycleReqStatus;
+
+async function deleteRequest(id){
   if(!confirm('Supprimer cette demande ?'))return;
-  DB.set('requests',DB.get('requests').filter(r=>r.id!==id));
-  renderDGRequests();updateStatCounts();showToast('Demande supprimée','error');
+  await deleteDoc(doc(db,'requests',id));
+  showToast('Demande supprimée','error');
 }
-function renderRecentRequests(){
-  const tb=document.getElementById('recentRequestsTable');
-  if(!tb)return;
-  const reqs=DB.get('requests').slice(0,4);
-  const sc={Nouveau:'badge-danger',['En cours']:'badge-warning',Traité:'badge-success'};
-  tb.innerHTML=reqs.map(r=>`<tr><td class="td-bold">${r.nom}</td><td><span class="tag">${r.type}</span></td><td>${r.zone}</td><td style="font-weight:600">${r.budget} FCFA</td><td><span class="badge ${sc[r.statut]||'badge-info'}">${r.statut}</span></td></tr>`).join('');
+window.deleteRequest=deleteRequest;
+
+function renderRecentRequests(reqs){
+  const tb=document.getElementById('recentRequestsTable'); if(!tb)return;
+  const sc={Nouveau:'badge-danger','En cours':'badge-warning',Traité:'badge-success'};
+  tb.innerHTML=(reqs||[]).slice(0,4).map(r=>`
+    <tr><td class="td-bold">${r.nom}</td><td><span class="tag">${r.type}</span></td><td>${r.zone}</td><td style="font-weight:600">${fmtPrice(r.budget||0)} FCFA</td><td><span class="badge ${sc[r.statut]||'badge-info'}">${r.statut}</span></td></tr>`).join('');
 }
 
-// FINANCE TABLE
-function renderDGFinance(){
-  const tb=document.getElementById('financeTable');
-  if(!tb)return;
-  const payments=DB.get('payments');
-  tb.innerHTML=payments.map(p=>`
+// ── FINANCE TABLE ────────────────────────────────────────────
+function renderFinanceTable(pays){
+  const tb=document.getElementById('financeTable'); if(!tb)return;
+  tb.innerHTML=pays.map(p=>`
     <tr>
-      <td>${p.date}</td>
+      <td>${p.date||'—'}</td>
       <td class="td-bold">${p.bien}</td>
       <td>${p.locataire}</td>
-      <td style="font-weight:700;color:var(--navy)">${p.montant} FCFA</td>
+      <td style="font-weight:700;color:var(--navy)">${fmtPrice(p.montant||0)} FCFA</td>
       <td><span class="tag">${p.type}</span></td>
       <td><span class="badge ${p.statut==='Payé'?'badge-success':'badge-danger'}">${p.statut}</span></td>
     </tr>`).join('');
 }
 
-// REPORTS TABLE
-function renderDGReports(){
-  const tb=document.getElementById('reportsTable');
-  if(!tb)return;
-  tb.innerHTML=DB.get('reports').map(r=>`
+// ── REPORTS TABLE ────────────────────────────────────────────
+function renderReportsTable(reps){
+  const tb=document.getElementById('reportsTable'); if(!tb)return;
+  if(!reps.length){tb.innerHTML='<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--mid-gray)">Aucun rapport soumis</td></tr>';return}
+  tb.innerHTML=reps.map(r=>`
     <tr>
       <td class="td-bold">${r.agent}</td>
       <td>${r.date}</td>
       <td style="font-weight:700;color:var(--navy)">${r.visites}</td>
       <td>${r.contacts}</td>
       <td style="font-size:12px;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${r.notes}</td>
-      <td><button class="dash-btn dash-btn-sm" style="background:#e8f0ff;color:var(--navy)" onclick="showToast('Rapport ${r.date} consulté','info')">👁️</button></td>
+      <td><button class="dash-btn dash-btn-sm" style="background:#e8f0ff;color:var(--navy)">👁️</button></td>
     </tr>`).join('');
 }
 
-function copyCredentials(){
-  const agent=document.getElementById('credAgent').textContent;
-  const email=document.getElementById('credEmail').textContent;
-  const pass=document.getElementById('credPass').textContent;
-  const text=`CABISEN IMMOBILIÈRE — Identifiants agent\nAgent: ${agent}\nIdentifiant: ${email}\nMot de passe: ${pass}`;
-  navigator.clipboard.writeText(text).then(()=>showToast('Identifiants copiés ✅','success')).catch(()=>showToast('Copiez manuellement depuis l\'écran','info'));
-}
-function exportPDF(){showToast('Export PDF en cours... (Intégrez jsPDF en production)','info')}
+// ============================================================
+// CHARTS — Dynamic from Firestore Data
+// ============================================================
+const MONTHS_FR = ['Jan','Fév','Mar','Apr','Mai','Jun','Jul','Aoû','Sep','Oct','Nov','Déc'];
 
-// CHARTS
 function initDGCharts(){
   try{
+    // Revenue chart — will be updated by updateRevenueChart()
     const rc=document.getElementById('revenueChart');
-    if(rc&&!rc._chartjs){
-      new Chart(rc,{type:'bar',data:{labels:['Juil','Août','Sep','Oct','Nov','Déc','Jan'],datasets:[{label:'Revenus FCFA (millions)',data:[6.2,7.1,6.8,8.0,7.5,9.2,8.5],backgroundColor:'rgba(10,36,99,0.7)',borderColor:'rgba(10,36,99,1)',borderRadius:8}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{grid:{color:'rgba(0,0,0,0.05)'},ticks:{callback:v=>v+'M'}}}}});
+    if(rc&&!rc._chartInst){
+      rc._chartInst=new Chart(rc,{type:'bar',data:{labels:MONTHS_FR,datasets:[{label:'Revenus FCFA',data:new Array(12).fill(0),backgroundColor:'rgba(10,36,99,0.75)',borderRadius:8,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' '+fmtPrice(ctx.parsed.y)+' FCFA'}}},scales:{y:{grid:{color:'rgba(0,0,0,0.05)'},ticks:{callback:v=>v>=1000000?(v/1000000).toFixed(1)+'M':v>=1000?(v/1000).toFixed(0)+'K':v}}}}});
     }
+    // Type doughnut
     const tc=document.getElementById('typeChart');
-    if(tc&&!tc._chartjs){
-      new Chart(tc,{type:'doughnut',data:{labels:['Villa','Appartement','Bureau','Maison'],datasets:[{data:[30,45,15,10],backgroundColor:['rgba(10,36,99,0.8)','rgba(212,175,55,0.8)','rgba(46,158,91,0.8)','rgba(225,112,85,0.8)'],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}}}});
+    if(tc&&!tc._chartInst){
+      tc._chartInst=new Chart(tc,{type:'doughnut',data:{labels:['Villa','Appartement','Bureau','Maison','Terrain'],datasets:[{data:[0,0,0,0,0],backgroundColor:['rgba(10,36,99,0.85)','rgba(212,175,55,0.85)','rgba(46,158,91,0.85)','rgba(225,112,85,0.85)','rgba(116,185,255,0.85)'],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:12,font:{size:12}}}}}});
     }
-  }catch(e){}
+  }catch(e){console.warn('Chart init error:',e)}
 }
+
+function updateRevenueChart(pays){
+  const rc=document.getElementById('revenueChart');
+  if(!rc||!rc._chartInst)return;
+  const monthly=new Array(12).fill(0);
+  pays.filter(p=>p.statut==='Payé').forEach(p=>{
+    if(p.date){
+      const m=new Date(p.date).getMonth();
+      if(!isNaN(m)) monthly[m]+=Number(p.montant||0);
+    }
+  });
+  rc._chartInst.data.datasets[0].data=monthly;
+  rc._chartInst.update('none');
+  // Update type chart from properties
+  getDocs(collection(db,'properties')).then(snap=>{
+    const props=snap.docs.map(d=>d.data());
+    const types=['Villa','Appartement','Bureau','Maison','Terrain'];
+    const tc=document.getElementById('typeChart');
+    if(tc&&tc._chartInst){
+      tc._chartInst.data.datasets[0].data=types.map(t=>props.filter(p=>p.type===t).length);
+      tc._chartInst.update('none');
+    }
+  });
+}
+
+function updateZoneChart(reqs){
+  const zc=document.getElementById('zoneChart');
+  if(!zc||!zc._chartInst)return;
+  const zones=['Almadies','Plateau','Mermoz','Point E','Les Mamelles','Ouakam'];
+  zc._chartInst.data.datasets[0].data=zones.map(z=>reqs.filter(r=>r.zone===z).length);
+  zc._chartInst.update('none');
+}
+
+function updateAgentActivityChart(reps){
+  const ac=document.getElementById('agentChart');
+  if(!ac||!ac._chartInst)return;
+  // Group visits by agent name
+  const agentMap={};
+  reps.forEach(r=>{ agentMap[r.agent]=(agentMap[r.agent]||0)+Number(r.visites||0); });
+  const labels=Object.keys(agentMap);
+  const data=labels.map(k=>agentMap[k]);
+  ac._chartInst.data.labels=labels;
+  ac._chartInst.data.datasets[0].data=data;
+  ac._chartInst.update('none');
+}
+
 function initAnalyticsCharts(){
   try{
     const ac=document.getElementById('agentChart');
-    if(ac&&!ac._chartjs){
-      new Chart(ac,{type:'line',data:{labels:['S1','S2','S3','S4'],datasets:[{label:'Ibrahima',data:[5,8,6,9],borderColor:'rgba(10,36,99,1)',tension:0.4,fill:false},{label:'Fatou',data:[3,6,4,7],borderColor:'rgba(212,175,55,1)',tension:0.4,fill:false},{label:'Mamadou',data:[2,3,2,4],borderColor:'rgba(46,158,91,1)',tension:0.4,fill:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top'}},scales:{y:{grid:{color:'rgba(0,0,0,0.05)'},beginAtZero:true}}}});
+    if(ac&&!ac._chartInst){
+      ac._chartInst=new Chart(ac,{type:'bar',data:{labels:[],datasets:[{label:'Visites totales',data:[],backgroundColor:['rgba(10,36,99,0.8)','rgba(212,175,55,0.8)','rgba(46,158,91,0.8)','rgba(225,112,85,0.8)'],borderRadius:8}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'rgba(0,0,0,0.05)'}}}}});
     }
     const zc=document.getElementById('zoneChart');
-    if(zc&&!zc._chartjs){
-      new Chart(zc,{type:'bar',data:{labels:['Almadies','Plateau','Mermoz','Point E','Mamelles','Ouakam'],datasets:[{label:'Demandes',data:[12,8,10,5,7,4],backgroundColor:'rgba(212,175,55,0.8)',borderRadius:8}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'rgba(0,0,0,0.05)'}}}}});
+    if(zc&&!zc._chartInst){
+      zc._chartInst=new Chart(zc,{type:'bar',data:{labels:['Almadies','Plateau','Mermoz','Point E','Mamelles','Ouakam'],datasets:[{label:'Demandes',data:[0,0,0,0,0,0],backgroundColor:'rgba(212,175,55,0.85)',borderRadius:8}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'rgba(0,0,0,0.05)'}}}}});
     }
-  }catch(e){}
+    // Re-fetch to populate
+    getDocs(collection(db,'reports')).then(snap=>{
+      updateAgentActivityChart(snap.docs.map(d=>d.data()));
+    });
+    getDocs(query(collection(db,'requests'),orderBy('createdAt','desc'))).then(snap=>{
+      updateZoneChart(snap.docs.map(d=>d.data()));
+    });
+  }catch(e){console.warn(e)}
 }
 
 // ============================================================
-// AGENT DASHBOARD
+// AGENT DASHBOARD — Firebase
 // ============================================================
 function initAgentDashboard(user){
   const name=user.name||'Agent';
-  document.getElementById('agentWelcomeName').textContent=name;
-  document.getElementById('agentNameDisplay').textContent=name;
-  document.getElementById('agentPrenom').value=name.split(' ')[0]||'';
-  document.getElementById('agentNom').value=name.split(' ').slice(1).join(' ')||'';
+  const el1=document.getElementById('agentWelcomeName'); if(el1)el1.textContent=name;
+  const el2=document.getElementById('agentNameDisplay'); if(el2)el2.textContent=name;
+  const el3=document.getElementById('agentPrenom'); if(el3)el3.value=name.split(' ')[0]||'';
+  const el4=document.getElementById('agentNom'); if(el4)el4.value=name.split(' ').slice(1).join(' ')||'';
+  const el5=document.getElementById('agentEmailField'); if(el5)el5.value=user.email||'';
   const now=new Date();
-  document.getElementById('agentTabDate').textContent=now.toLocaleDateString('fr-FR',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
-  document.getElementById('rapportDate').value=now.toISOString().split('T')[0];
-  renderAgentDemandes(name);
-  setTimeout(initAgentCharts,300);
+  const el6=document.getElementById('agentTabDate'); if(el6)el6.textContent=now.toLocaleDateString('fr-FR',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  const el7=document.getElementById('rapportDate'); if(el7)el7.value=now.toISOString().split('T')[0];
+  // Listen to this agent's assigned requests
+  const unsub=onSnapshot(query(collection(db,'requests'),where('assigne','==',name),orderBy('createdAt','desc')),snap=>{
+    const reqs=snap.docs.map(d=>({id:d.id,...d.data()}));
+    renderAgentDemandes(reqs);
+  });
+  unsubscribers.push(unsub);
+  // Listen to this agent's reports
+  const unsub2=onSnapshot(query(collection(db,'reports'),where('agentEmail','==',user.email),orderBy('createdAt','desc')),snap=>{
+    const reps=snap.docs.map(d=>d.data());
+    updateAgentStats(reps);
+    setTimeout(()=>initAgentCharts(reps),300);
+  });
+  unsubscribers.push(unsub2);
 }
+
 function agentTab(name){
   document.querySelectorAll('#page-agent .dash-section').forEach(s=>s.classList.remove('active'));
   document.querySelectorAll('#page-agent .sidebar-link').forEach(l=>l.classList.remove('active'));
   const el=document.getElementById('agent-'+name);
   if(el)el.classList.add('active');
   const titles={overview:'Tableau de bord',demandes:'Mes demandes',rapport:'Rapport journalier',stats:'Mes statistiques',messages:'Messages DG',profil:'Mon profil'};
-  document.getElementById('agentTabTitle').textContent=titles[name]||name;
-  document.querySelectorAll('#page-agent .sidebar-link').forEach(l=>{if(l.getAttribute('onclick')&&l.getAttribute('onclick').includes(name))l.classList.add('active')});
+  const el2=document.getElementById('agentTabTitle'); if(el2)el2.textContent=titles[name]||name;
+  document.querySelectorAll('#page-agent .sidebar-link').forEach(l=>{if(l.getAttribute('onclick')&&l.getAttribute('onclick').includes("'"+name+"'"))l.classList.add('active')});
 }
-function renderAgentDemandes(agentName){
-  const reqs=DB.get('requests').filter(r=>r.assigne&&r.assigne.toLowerCase().includes(agentName.split(' ')[0].toLowerCase()));
-  const sc={Nouveau:'badge-danger',['En cours']:'badge-warning',Traité:'badge-success'};
-  const rows=reqs.map(r=>`<tr><td class="td-bold">${r.nom}</td><td>${r.tel}</td><td><span class="tag">${r.type}</span></td><td>${r.zone}</td><td>${r.budget} FCFA</td><td><span class="badge ${sc[r.statut]||'badge-info'}">${r.statut}</span></td><td><button class="dash-btn dash-btn-sm" style="background:#e8f0ff;color:var(--navy)" onclick="showToast('RDV fixé ✅')">📅 RDV</button></td></tr>`).join('');
-  const tb1=document.getElementById('agentDemandesTable');if(tb1)tb1.innerHTML=rows||'<tr><td colspan="7" style="text-align:center;color:var(--mid-gray);padding:20px">Aucune demande assignée</td></tr>';
-  const tb2=document.getElementById('agentAllDemandesTable');if(tb2)tb2.innerHTML=rows||'<tr><td colspan="7" style="text-align:center;color:var(--mid-gray);padding:20px">Aucune demande</td></tr>';
+window.agentTab=agentTab;
+
+function renderAgentDemandes(reqs){
+  const sc={Nouveau:'badge-danger','En cours':'badge-warning',Traité:'badge-success'};
+  const rows=reqs.length?reqs.map(r=>`
+    <tr><td class="td-bold">${r.nom}</td><td>${r.tel}</td><td><span class="tag">${r.type}</span></td><td>${r.zone}</td><td>${fmtPrice(r.budget||0)} FCFA</td>
+    <td><span class="badge ${sc[r.statut]||'badge-info'}">${r.statut}</span></td>
+    <td><button class="dash-btn dash-btn-sm" style="background:#e8f0ff;color:var(--navy)" onclick="showToast('RDV pris ✅')">📅 RDV</button></td></tr>`).join('')
+  :'<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--mid-gray)">Aucune demande assignée</td></tr>';
+  const tb1=document.getElementById('agentDemandesTable'); if(tb1)tb1.innerHTML=rows;
+  const tb2=document.getElementById('agentAllDemandesTable'); if(tb2)tb2.innerHTML=rows;
+  // Update count badge
+  const badge=document.querySelector('#page-agent .sidebar-link .count');
+  if(badge)badge.textContent=reqs.length;
 }
-function submitRapport(){
+
+function updateAgentStats(reps){
+  const totalVisites=reps.reduce((s,r)=>s+Number(r.visites||0),0);
+  const totalContacts=reps.reduce((s,r)=>s+Number(r.contacts||0),0);
+  const totalContrats=reps.reduce((s,r)=>s+Number(r.contrats||0),0);
+  const el1=document.getElementById('agentStatVisites'); if(el1)el1.textContent=totalVisites;
+  const el2=document.getElementById('agentStatContacts'); if(el2)el2.textContent=totalContacts;
+  const el3=document.getElementById('agentStatContrats'); if(el3)el3.textContent=totalContrats;
+}
+
+async function submitRapport(){
   const visites=document.getElementById('rapportVisites').value;
   const contacts=document.getElementById('rapportContacts').value;
   const notes=document.getElementById('rapportNotes').value.trim();
   if(!notes){showToast('Ajoutez des notes au rapport','error');return}
-  const reports=DB.get('reports');
-  reports.unshift({id:Date.now(),agent:currentUser?.name||'Agent',date:document.getElementById('rapportDate').value,visites:parseInt(visites)||0,contacts:parseInt(contacts)||0,contrats:parseInt(document.getElementById('rapportContrats').value)||0,biens:document.getElementById('rapportBiens').value,notes});
-  DB.set('reports',reports);
+  await addDoc(collection(db,'reports'),{
+    agent:currentUser?.name||'Agent',
+    agentEmail:currentUser?.email||'',
+    date:document.getElementById('rapportDate').value,
+    visites:parseInt(visites)||0,
+    contacts:parseInt(contacts)||0,
+    contrats:parseInt(document.getElementById('rapportContrats')?.value||0),
+    biens:document.getElementById('rapportBiens')?.value||'',
+    notes,
+    createdAt:serverTimestamp()
+  });
   document.getElementById('rapportNotes').value='';
   document.getElementById('rapportVisites').value='';
   document.getElementById('rapportContacts').value='';
   showToast('Rapport soumis au DG ✅','success');
 }
-function initAgentCharts(){
+window.submitRapport=submitRapport;
+
+function initAgentCharts(reps){
   try{
     const vc=document.getElementById('agentVisitesChart');
-    if(vc&&!vc._chartjs){
-      new Chart(vc,{type:'bar',data:{labels:['Lun','Mar','Mer','Jeu','Ven','Sam'],datasets:[{label:'Visites',data:[2,3,1,4,2,1],backgroundColor:'rgba(10,36,99,0.7)',borderRadius:8}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'rgba(0,0,0,0.05)'},ticks:{stepSize:1}}}}});
-    }
+    if(!vc)return;
+    // Build daily visits for last 6 days from reports
+    const days=['Lun','Mar','Mer','Jeu','Ven','Sam'];
+    const data=reps.slice(0,6).map(r=>Number(r.visites||0));
+    while(data.length<6)data.push(0);
+    if(vc._chartInst){vc._chartInst.data.datasets[0].data=data.slice(0,6).reverse();vc._chartInst.update('none');return}
+    vc._chartInst=new Chart(vc,{type:'bar',data:{labels:days,datasets:[{label:'Visites',data:data.slice(0,6).reverse(),backgroundColor:'rgba(10,36,99,0.75)',borderRadius:8}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'rgba(0,0,0,0.05)'},ticks:{stepSize:1}}}}});
   }catch(e){}
 }
 
 // ============================================================
-// PUBLIC PROPERTIES
+// PUBLIC PROPERTIES — rendered from Firestore listener
 // ============================================================
-function renderPropertiesPublic(){
-  const grid=document.getElementById('propertiesGrid');
-  if(!grid)return;
-  const props=DB.get('properties');
+function renderPropertiesPublic(props){
+  const grid=document.getElementById('propertiesGrid'); if(!grid)return;
+  if(!props||!props.length){grid.innerHTML='<p style="text-align:center;color:var(--mid-gray);padding:40px">Chargement des biens...</p>';return}
   grid.innerHTML=props.map(p=>`
-    <div class="prop-card" data-type="${p.type}" data-action="${p.action}" data-zone="${p.zone}" data-title="${p.title.toLowerCase()}">
-      <div class="prop-img" style="position:relative;padding:0;overflow:hidden">
-        <img src="${p.photo||'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=80'}" alt="${p.title}" style="width:100%;height:220px;object-fit:cover;display:block" onerror="this.style.display='none';this.parentElement.style.fontSize='64px';this.parentElement.innerHTML+='${p.emoji||'🏠'}'" loading="lazy">
-        <div class="prop-img-overlay" style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(10,36,99,0.6))"></div>
-        <div class="prop-badges" style="position:absolute;top:14px;left:14px;display:flex;gap:8px;z-index:2">
+    <div class="prop-card" data-type="${p.type}" data-action="${p.action}" data-zone="${p.zone}" data-title="${(p.title||'').toLowerCase()}">
+      <div style="position:relative;overflow:hidden;height:220px">
+        <img src="${p.photo||'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=80'}" alt="${p.title}" style="width:100%;height:220px;object-fit:cover;display:block" loading="lazy">
+        <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(10,36,99,0.6))"></div>
+        <div style="position:absolute;top:14px;left:14px;display:flex;gap:8px;z-index:2">
           <span class="prop-badge-type">${p.action}</span>
           <span class="prop-badge-status ${p.dispo==='Disponible'?'prop-badge-dispo':'prop-badge-occupe'}">${p.dispo}</span>
         </div>
@@ -1719,81 +1987,114 @@ function renderPropertiesPublic(){
           ${p.bains>0?`<span class="prop-detail">🚿 ${p.bains} bains</span>`:''}
           <span class="prop-detail">📐 ${p.type}</span>
         </div>
-        <p style="font-size:13px;color:var(--mid-gray);line-height:1.5;margin-bottom:12px">${p.desc}</p>
-        <div class="prop-price">${p.price} FCFA <span>${p.action==='Location'?'/mois':''}</span></div>
+        <p style="font-size:13px;color:var(--mid-gray);line-height:1.5;margin-bottom:12px">${p.desc||''}</p>
+        <div class="prop-price">${fmtPrice(p.price)} FCFA <span>${p.action==='Location'?'/mois':''}</span></div>
         <div class="prop-footer">
           <button class="prop-contact-btn" onclick="scrollTo('#demande');showToast('Formulaire de demande ouvert')">📋 Demande</button>
-          <a href="https://wa.me/221000000000?text=Bonjour%20CABISEN,%20je%20suis%20intéressé(e)%20par%20:${encodeURIComponent(p.title)}%20-%20${p.price}%20FCFA" target="_blank" class="prop-wa-btn">💬 WhatsApp</a>
+          <a href="https://wa.me/221000000000?text=Bonjour%20CABISEN,%20je%20suis%20intéressé(e)%20par%20:${encodeURIComponent(p.title||'')}%20-%20${fmtPrice(p.price)}%20FCFA" target="_blank" class="prop-wa-btn">💬 WhatsApp</a>
         </div>
       </div>
     </div>`).join('');
 }
+
 function filterProperties(){
   const q=(document.getElementById('propSearch')?.value||'').toLowerCase();
   const type=document.getElementById('filterType')?.value||'';
   const action=document.getElementById('filterAction')?.value||'';
   const zone=document.getElementById('filterZone')?.value||'';
   document.querySelectorAll('.prop-card').forEach(card=>{
-    const matchQ=!q||card.dataset.title.includes(q)||card.dataset.zone.toLowerCase().includes(q);
-    const matchType=!type||card.dataset.type===type;
-    const matchAction=!action||card.dataset.action===action;
-    const matchZone=!zone||card.dataset.zone===zone;
-    card.style.display=(matchQ&&matchType&&matchAction&&matchZone)?'block':'none';
+    const t=card.dataset.title||'';const z=card.dataset.zone||'';
+    card.style.display=((!q||t.includes(q)||z.toLowerCase().includes(q))&&(!type||card.dataset.type===type)&&(!action||card.dataset.action===action)&&(!zone||card.dataset.zone===zone))?'block':'none';
   });
 }
+window.filterProperties=filterProperties;
 
 // ============================================================
-// REQUEST FORM
+// REQUEST FORM — save to Firestore
 // ============================================================
-function submitRequest(){
+async function submitRequest(){
   const nom=document.getElementById('reqNom').value.trim();
   const tel=document.getElementById('reqTel').value.trim();
   const type=document.getElementById('reqType').value;
   const zone=document.getElementById('reqZone').value;
   if(!nom||!tel||!type||!zone){showToast('Remplissez les champs obligatoires (*)','error');return}
-  const reqs=DB.get('requests');
-  reqs.unshift({id:Date.now(),nom,tel,wa:document.getElementById('reqWA').value,email:document.getElementById('reqEmail').value,type,zone,budget:document.getElementById('reqBudget').value||'Non précisé',chambres:document.getElementById('reqChambres').value||'',msg:document.getElementById('reqMessage').value,statut:'Nouveau',assigne:null,date:new Date().toISOString().split('T')[0]});
-  DB.set('requests',reqs);
-  updateWALink();
-  document.getElementById('formContent').style.display='none';
-  document.getElementById('formSuccess').style.display='block';
+  const btn=document.getElementById('reqSubmitBtn');
+  btn.textContent='Envoi en cours...';btn.disabled=true;
+  try{
+    await addDoc(collection(db,'requests'),{
+      nom,tel,
+      wa:document.getElementById('reqWA').value,
+      email:document.getElementById('reqEmail').value,
+      type,zone,
+      budget:Number((document.getElementById('reqBudget').value||'0').replace(/\s/g,'')),
+      chambres:document.getElementById('reqChambres').value||'',
+      msg:document.getElementById('reqMessage').value,
+      statut:'Nouveau',assigne:'',
+      date:new Date().toISOString().split('T')[0],
+      createdAt:serverTimestamp()
+    });
+    document.getElementById('formContent').style.display='none';
+    document.getElementById('formSuccess').style.display='block';
+  }catch(e){showToast('Erreur lors de l\'envoi: '+e.message,'error');
+  }finally{btn.textContent='📩 Envoyer ma demande';btn.disabled=false;}
 }
+window.submitRequest=submitRequest;
+
 function updateWALink(){
   const nom=document.getElementById('reqNom')?.value||'';
   const type=document.getElementById('reqType')?.value||'';
   const zone=document.getElementById('reqZone')?.value||'';
   const budget=document.getElementById('reqBudget')?.value||'';
-  const msg=`Bonjour CABISEN IMMOBILIÈRE,%0A%0AJe souhaite faire une demande :%0ANom: ${nom}%0AType: ${type}%0AZone: ${zone}%0ABudget: ${budget} FCFA%0AMerci`;
+  const msg=`Bonjour CABISEN IMMOBILIÈRE,%0A%0ADemande immobilière:%0ANom: ${nom}%0AType: ${type}%0AZone: ${zone}%0ABudget: ${budget} FCFA%0AMerci`;
   const btn=document.getElementById('waRequestBtn');
   if(btn)btn.href=`https://wa.me/221000000000?text=${msg}`;
 }
+window.updateWALink=updateWALink;
 function resetRequestForm(){
   document.getElementById('formContent').style.display='block';
   document.getElementById('formSuccess').style.display='none';
-  document.getElementById('reqNom').value='';
-  document.getElementById('reqTel').value='';
-  document.getElementById('reqMessage').value='';
+  ['reqNom','reqTel','reqWA','reqEmail','reqBudget','reqMessage'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
 }
-document.querySelectorAll('#reqNom,#reqType,#reqZone,#reqBudget').forEach(el=>{if(el)el.addEventListener('input',updateWALink)});
+window.resetRequestForm=resetRequestForm;
 
 // ============================================================
 // CONTACT FORM
 // ============================================================
-function sendContact(){
+async function sendContact(){
   const nom=document.getElementById('ctcNom').value.trim();
   const msg=document.getElementById('ctcMsg').value.trim();
   if(!nom||!msg){showToast('Remplissez les champs requis','error');return}
-  showToast('Message envoyé ! Nous vous répondrons bientôt ✅','success');
-  document.getElementById('ctcNom').value='';document.getElementById('ctcEmail').value='';document.getElementById('ctcSujet').value='';document.getElementById('ctcMsg').value='';
+  try{
+    await addDoc(collection(db,'contacts'),{nom,email:document.getElementById('ctcEmail').value,sujet:document.getElementById('ctcSujet').value,msg,date:new Date().toISOString(),createdAt:serverTimestamp()});
+    showToast('Message envoyé avec succès ✅','success');
+    ['ctcNom','ctcEmail','ctcSujet','ctcMsg'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  }catch(e){showToast('Erreur: '+e.message,'error');}
 }
+window.sendContact=sendContact;
 
 // ============================================================
-// SIDEBAR TOGGLE (mobile)
+// COPY CREDENTIALS
+// ============================================================
+function copyCredentials(){
+  const agent=document.getElementById('credAgent').textContent;
+  const email=document.getElementById('credEmail').textContent;
+  const pass=document.getElementById('credPass').textContent;
+  const text=`CABISEN IMMOBILIÈRE — Identifiants agent\nAgent: ${agent}\nIdentifiant: ${email}\nMot de passe: ${pass}`;
+  navigator.clipboard.writeText(text).then(()=>showToast('Identifiants copiés ✅','success')).catch(()=>showToast('Copiez manuellement','info'));
+}
+window.copyCredentials=copyCredentials;
+
+function exportPDF(){showToast('Export PDF — intégrez jsPDF pour production','info')}
+window.exportPDF=exportPDF;
+
+// ============================================================
+// SIDEBAR TOGGLE
 // ============================================================
 function toggleSidebar(sidebarId){
   const sb=document.getElementById(sidebarId||'dgSidebar');
   if(sb)sb.classList.toggle('mobile-open');
 }
+window.toggleSidebar=toggleSidebar;
 
 // ============================================================
 // SCROLL EFFECTS
@@ -1802,28 +2103,40 @@ window.addEventListener('scroll',()=>{
   const nb=document.getElementById('navbar');
   if(nb)nb.classList.toggle('scrolled',window.scrollY>60);
   document.querySelectorAll('.fade-in').forEach(el=>{
-    const rect=el.getBoundingClientRect();
-    if(rect.top<window.innerHeight-80)el.classList.add('visible');
+    if(el.getBoundingClientRect().top<window.innerHeight-80)el.classList.add('visible');
   });
 });
 
 // ============================================================
-// INIT
+// INIT ON DOM READY
 // ============================================================
-document.addEventListener('DOMContentLoaded',()=>{
+document.addEventListener('DOMContentLoaded',async ()=>{
   showPage('home');
-  renderPropertiesPublic();
   updateWALink();
-  document.getElementById('dgTabDate').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
-  document.getElementById('agentTabDate').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
-  // Trigger initial fade-in check
+  // Show loading state for properties
+  const grid=document.getElementById('propertiesGrid');
+  if(grid)grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--mid-gray)"><div style="font-size:40px;margin-bottom:16px">🔄</div><p style="font-size:16px">Chargement des biens...</p></div>';
+  // Seed Firestore then start public property listener
+  await seedIfEmpty();
+  // Public property listener (no auth needed for properties)
+  onSnapshot(collection(db,'properties'),snap=>{
+    const props=snap.docs.map(d=>({id:d.id,...d.data()}));
+    renderPropertiesPublic(props);
+  });
+  // Dates
+  const now=new Date();
+  const formatted=now.toLocaleDateString('fr-FR',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  ['dgTabDate','agentTabDate'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=formatted;});
+  // Fade-in initial check
   setTimeout(()=>{
     document.querySelectorAll('.fade-in').forEach(el=>{
-      const rect=el.getBoundingClientRect();
-      if(rect.top<window.innerHeight)el.classList.add('visible');
+      if(el.getBoundingClientRect().top<window.innerHeight)el.classList.add('visible');
     });
-  },100);
+  },200);
+  // Attach WA link listeners
+  ['reqNom','reqType','reqZone','reqBudget'].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('input',updateWALink);});
 });
 </script>
 </body>
 </html>
+
